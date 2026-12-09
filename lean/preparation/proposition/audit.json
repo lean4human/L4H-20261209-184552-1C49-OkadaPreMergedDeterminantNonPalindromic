@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Width three is the first admitted case. Width two is treated in the distinct paragraph following Conjecture 9.63 on page 96.",
+      "clause": "width",
+      "conclusion": "The assertion about the determinant applies at each allowed width, including arbitrary widths greater than three.",
+      "definitions": "Fin μ has μ entries, indexed from zero. Shifting each index by one identifies these with the paper’s positions 1 through μ.",
+      "dependencies": "Page 96 supplies the width bound. Definition 9.48(2) supplies the admissible tuple conditions used at each width.",
+      "hypotheses": "The Lean premise 3 ≤ μ imposes the same lower bound. Each integer satisfying the bound has a unique natural-number representative.",
+      "nonvacuity": "At width three, a=(0,1,2) and b=(2,3,4) satisfy both strict orders and the permitted equality between the middle endpoints.",
+      "quantifiers": "Conjecture 9.63 ranges over every integer width at least three and every admissible pair of tuples at that width.",
+      "scope_and_credit": "So Okada poses the universal assertion in Conjecture 9.63. The width-three wording of the upstream file header describes the starting width.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both a_1=0 and a_μ=b_1 are admissible. Every upper entry is nonnegative by the chain from a_1.",
+      "clause": "tuple-order",
+      "conclusion": "The target asserts non-almost-palindromicity whenever the two strict orders and the weak separation between the tuples hold.",
+      "definitions": "The two StrictMono clauses enforce the strict chains within the tuples. The ℕ codomain enforces nonnegativity at the first lower entry.",
+      "dependencies": "Definition 9.48(2) on page 92 gives the chain. The canonical ordered Fin domain relates the Lean monotonicities to the written one-based chains.",
+      "hypotheses": "Taking the last lower index and first upper index yields a_μ ≤ b_1. The two internal orders imply every cross inequality from this endpoint comparison.",
+      "nonvacuity": "The example a=(0,1,2), b=(2,3,4) at width three realizes both weak boundaries with strictly increasing tuples.",
+      "quantifiers": "At every admissible width the theorem is universal in both tuple functions. The cross inequality ranges over every pair of indices.",
+      "scope_and_credit": "The audit covers the almost strictly pre-fitting condition of So Okada. The strictly pre-fitting condition in Definition 9.48(1) has a positive first entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The recurrence yields 1 on the diagonal and at k=0. For k>n both recursive terms vanish, so the natural subtraction convention also gives the paper’s out-of-range value zero.",
+      "clause": "gaussian-binomial",
+      "conclusion": "The zero-lower-index and zero-upper-index branches and the successor rule give the displayed Gaussian polynomial in ℤ[X], with X representing q.",
+      "definitions": "Definition 1.11 gives the q-binomial through the q-Pochhammer quotient. The q-Pascal recurrence with exponent n−k is obtained by placing its two terms over the common Pochhammer denominator.",
+      "dependencies": "Use Definition 1.4(1) on page 3 and Definition 1.11 on page 7 to compare conventions. The target itself defines the coordinate polynomial from Mathlib.",
+      "hypotheses": "The cross inequality bounds both the direct lower index and the reversed lower index by the unchanged upper index.",
+      "nonvacuity": "At n=1, k=1 the polynomial is 1. This diagonal case can occur at an allowed cross equality and is covered by the same definition.",
+      "quantifiers": "The recurrence defines a polynomial for every pair of natural indices n and k. Both products call it only with the lower index at most the upper one.",
+      "scope_and_credit": "Okada supplies the quotient convention. The frozen Lean target expresses it as a recurrence and retains the same coefficient values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For odd μ the middle index is fixed under the flip. An allowed equality between lower and upper indices gives the Gaussian value one at that factor.",
+      "clause": "pre-merged-determinant",
+      "conclusion": "The first product uses a_i in position i. The second keeps b_i and uses a_{μ+1−i}. The entire second product is subtracted with multiplier one.",
+      "definitions": "Definition 9.4 subtracts the pre-parcel with flipped lower tuple. At unit base shift its B factors are 1, and the tuple binomial with unit weights and constant base q is the product shown.",
+      "dependencies": "Use Definitions 1.5(3), 5.5 and 9.4(1)–(4), and Lemma 9.1. Fin.rev is the zero-based realization of the paper’s flip.",
+      "hypotheses": "The cross inequalities put every lower index in range for both terms. The constant base allows the scalar shift of Definition 9.4(4), fixed here at zero.",
+      "nonvacuity": "The assumptions imply tempered pre-fitting in Definition 9.9. Proposition 9.12 gives a positive degree gap at zero shift, so the two products have a nonzero difference.",
+      "quantifiers": "Each of the two products contains exactly one factor for each of the μ indices. The conjecture fixes the parameters for every width and tuple pair.",
+      "scope_and_credit": "The fixed weights, shifts and base are the parameters in Okada’s Conjecture 9.63. Other values correspond to different determinant assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An internal zero contributes no list entry. The empty list is a palindrome in Lean, and the source definition assumes a nonempty expansion.",
+      "clause": "coefficient-list",
+      "conclusion": "The predicate IsAlmostPalindromic means the resulting list equals its reversal. The target negates this predicate on the specialized determinant.",
+      "definitions": "Polynomial.support contains exactly the degrees with a nonzero coefficient. Sorting by ≤ and mapping coeff produces the ordered coefficient sequence of Definition 9.52(1).",
+      "dependencies": "Definition 9.52(1) on page 94 supplies the coefficient comparison. Injecting ℤ into ℚ preserves zero, equality and therefore the ordered list comparison.",
+      "hypotheses": "The preceding tuple assumptions and fixed parameters are the only constraints on the determinant in the target. The list takes every nonzero coefficient, whatever its sign.",
+      "nonvacuity": "Proposition 9.12 and zero scalar shift ensure nonempty support for all admissible inputs. Thus the source’s positive list length is attained everywhere in scope.",
+      "quantifiers": "The list includes each degree of the finite support once, and the palindrome predicate compares all positions with their reflected positions.",
+      "scope_and_credit": "The paper defines almost palindromicity. The Lean representation uses the coefficient values at support degrees to make that exact convention explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes zero first lower entry, equality at the two central endpoints, and both odd and even widths starting at three.",
+      "clause": "universal-nonpalindromicity",
+      "conclusion": "The paper’s negative assertion about almost palindromicity becomes the positive theorem to prove. Its Lean conclusion is ¬ IsAlmostPalindromic of the pre-merged determinant.",
+      "definitions": "The object in the conclusion is the direct-minus-flipped Gaussian product with the polynomial support sorted in increasing order before reading coefficients.",
+      "dependencies": "Conjecture 9.63 and Definitions 9.4, 9.48(2) and 9.52(1) supply the specialized expression, hypotheses and property used in this obligation.",
+      "hypotheses": "The four premises are the width bound, the two strict orders and the all-pairs cross inequality. Together they match the paper’s almost strictly pre-fitting range.",
+      "nonvacuity": "The tuple conditions have concrete instances at width three, and the paper’s degree comparison ensures that their coefficient lists are nonempty.",
+      "quantifiers": "The proposition quantifies over width and both tuples before the hypotheses and asserts the given conclusion for every tuple pair that satisfies them.",
+      "scope_and_credit": "Credit for posing the claim belongs to So Okada. TrureTuring’s fixed result is a later proof of the same claim. The paper treats the width-two statements separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "89fb26d7461fcd0054ddc482603022cbbeba47b402f648b16f59d018abdd3a1b",
+  "repository": "lean4human/L4H-20261209-184552-1C49-OkadaPreMergedDeterminantNonPalindromic",
+  "reviewer_operation": "site-review-3AVJNdYnFRu6VcYcnQzTdX8BbEqszBNHugWECEuHBpI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the full width range, both integer tuples and their chain, the Gaussian definition, the exact specialized determinant, and inequality of the ordered nonzero coefficient list with its reverse. The six anchored clauses cover those parts of Conjecture 9.63 and its cited definitions. Proposition 9.12 ensures nonempty support in this range. The paper’s separate width-two, density, unimodality, counting and base-shift statements have their own coordinates.",
+  "source_digest": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a",
+  "target_id": "proposition"
+}
