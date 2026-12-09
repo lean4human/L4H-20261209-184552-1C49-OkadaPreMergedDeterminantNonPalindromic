@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mu\\ge 3$ be an integer.",
+      "id": "width",
+      "lean_fragment": "∀ (μ : ℕ) (a b : Fin μ → ℕ),\n    3 ≤ μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a=(a_1,\\ldots,a_\\mu)$ and $b=(b_1,\\ldots,b_\\mu)$ be integer tuples satisfying\n$$0\\le a_1<\\cdots<a_\\mu\\le b_1<\\cdots<b_\\mu.$$\nThis is Okada’s almost strictly pre-fitting condition.",
+      "id": "tuple-order",
+      "lean_fragment": "StrictMono a → StrictMono b → (∀ i j, a i ≤ b j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $G_q(n,k)$ for the Gaussian binomial polynomial. For natural numbers $n,k$, it is defined by $G_q(n,0)=1$, $G_q(0,k+1)=0$ and\n$$G_q(n+1,k+1)=G_q(n,k+1)+q^{n-k}G_q(n,k),$$\nwhere the recurrence uses natural-number subtraction in the exponent.",
+      "id": "gaussian-binomial",
+      "lean_fragment": "noncomputable def OkadaPreMergedTarget.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | a + 1, b + 1 =>\n      OkadaPreMergedTarget.gauss a (b + 1) + X ^ (a - b) * OkadaPreMergedTarget.gauss a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such $\\mu,a,b$, form the pre-merged determinant\n$$P(q)=\\prod_{i=1}^{\\mu}G_q(b_i,a_i)-\\prod_{i=1}^{\\mu}G_q(b_i,a_{\\mu+1-i}).$$\nThe weights and base shifts are all $1$, the base tuple is constantly $q$, and the degree shift is $0$.",
+      "id": "pre-merged-determinant",
+      "lean_fragment": "noncomputable def OkadaPreMergedTarget.preMerged {μ : ℕ} (a b : Fin μ → ℕ) : ℤ[X] :=\n  (∏ i, OkadaPreMergedTarget.gauss (b i) (a i)) -\n    ∏ i, OkadaPreMergedTarget.gauss (b i) (a (Fin.rev i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "List the nonzero coefficients of $P(q)$ in order of increasing degree.",
+      "id": "coefficient-list",
+      "lean_fragment": "def OkadaPreMergedTarget.IsAlmostPalindromic (f : ℤ[X]) : Prop :=\n  ((f.support.sort (· ≤ ·)).map f.coeff).Palindrome",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the list differs from its reversal.",
+      "id": "universal-nonpalindromicity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (μ : ℕ) (a b : Fin μ → ℕ),\n    3 ≤ μ → StrictMono a → StrictMono b → (∀ i j, a i ≤ b j) →\n      ¬ OkadaPreMergedTarget.IsAlmostPalindromic (OkadaPreMergedTarget.preMerged a b)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-46c5ffcbeb44454bbbf31f2f0762865c19bb3430",
+  "reading": {
+    "en": {
+      "contribution": "The target spells out the unit-weight, unit-base-shift, zero-degree-shift determinant as two Gaussian products and formalizes its non-almost-palindromicity at every admissible width.",
+      "credit": "So Okada posed Conjecture 9.63 on page 96 of arXiv:2003.02112v2. TrureTuring subsequently formalized a proof in OkadaPreMergedNonPalindromic.result.",
+      "motivation": "Okada studies coefficient shapes of pre-merged determinants in a paper on merged-log-concavity. This conjecture asks for persistent asymmetry when the coefficient sequence is read only at nonzero degrees.",
+      "statement": "For every such $\\mu,a,b$, form the pre-merged determinant\n$$P(q)=\\prod_{i=1}^{\\mu}G_q(b_i,a_i)-\\prod_{i=1}^{\\mu}G_q(b_i,a_{\\mu+1-i}).$$\nThe weights and base shifts are all $1$, the base tuple is constantly $q$, and the degree shift is $0$.\n\nList the nonzero coefficients of $P(q)$ in order of increasing degree. Prove that the list differs from its reversal.",
+      "title": "Okada’s Conjecture 9.63 on almost palindromicity of pre-merged determinants"
+    },
+    "zh": {
+      "contribution": "冻结目标将权重和基移均为一、次数移位为零的预合并行列式写成两个高斯二项式乘积之差，并刻画所有允许宽度下的非几乎回文性。",
+      "credit": "So Okada 在 arXiv:2003.02112v2 第 96 页提出猜想 9.63。TrureTuring 后续用 OkadaPreMergedNonPalindromic.result 给出形式化证明。",
+      "motivation": "Okada 在研究合并对数凹性时考察预合并行列式的系数形状。本猜想问，略去零系数后，正序与逆序之间的差异是否仍然必然存在。",
+      "statement": "对每组满足上述条件的 $\\mu,a,b$，取预合并行列式\n$$P(q)=\\prod_{i=1}^{\\mu}G_q(b_i,a_i)-\\prod_{i=1}^{\\mu}G_q(b_i,a_{\\mu+1-i}).$$\n各权重和基移参数均为 $1$，底元组各项均为 $q$，次数移位为 $0$。\n\n将 $P(q)$ 的非零系数按次数递增排列。证明所得序列与其逆序不同。",
+      "title": "Okada 猜想 9.63：宽度至少为三的预合并行列式的几乎回文性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184552-1C49-OkadaPreMergedDeterminantNonPalindromic",
+  "review_scope": {
+    "boundary_cases": "Width three, a first lower entry of zero and equality of the last lower and first upper entries are all included. A diagonal Gaussian factor is one, and an odd width has a fixed central flip index.",
+    "correspondence": {
+      "conclusion": "The list obtained from the support of the direct-minus-flipped Gaussian product differs from its reverse. The Lean target negates the palindrome predicate.",
+      "correspondence": "The paper’s one-based flip μ+1−i becomes Fin.rev. The specialized base-shift factors and the shift multiplier become one. Integer coefficients embed injectively into rational coefficients.",
+      "definitions": "Use the Gaussian polynomial of Definition 1.11, the tuple product of Definition 5.5, the flip of Definition 1.5(3), the determinant of Definition 9.4 and the ordered nonzero coefficient criterion of Definition 9.52(1).",
+      "hypotheses": "Every natural width at least three is included, with strictly increasing natural tuples and universal pairwise cross inequalities. This is exactly the chain of Definition 9.48(2).",
+      "reviewer": "site-review-3AVJNdYnFRu6VcYcnQzTdX8BbEqszBNHugWECEuHBpI",
+      "scope": "This covers the full range of Conjecture 9.63 at unit weight, unit base shift and zero degree shift. The width-two paragraph, ratio conjecture and base-shift transitivity are separate assertions.",
+      "source_statement": "The target is So Okada’s Conjecture 9.63 in section 9.8.3 on page 96 of arXiv:2003.02112v2."
+    },
+    "dependencies": "The frozen target imports Mathlib for polynomials, finite products, support sorting and list palindromes. The paper dependencies establish correspondence. The external fixed Lean proof is separately cited as a subsequent solution.",
+    "domains": "Width and entries are natural numbers, equivalent to the constrained integers in the source. The products lie in ℤ[q] and can be read inside ℚ[q] without changing their support.",
+    "nonvacuity": "Width three with lower tuple (0,1,2) and upper tuple (2,3,4) realizes the hypotheses. Proposition 9.12 gives a positive degree gap between the two terms in every admissible instance.",
+    "preparer": "site-publication-46c5ffcbeb44454bbbf31f2f0762865c19bb3430",
+    "reviewer": "site-review-3AVJNdYnFRu6VcYcnQzTdX8BbEqszBNHugWECEuHBpI",
+    "source_sha256": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a",
+    "target_digest": "fb32e1530dd350e6ecb7116ecaf44d852a6a9b2c4608b4f49c002dd4ae6a71a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "So Okada"
+    ],
+    "locator": "arXiv:2003.02112v2, §9.8.3, “On the almost palindromicity,” Conjecture 9.63, p. 96.",
+    "path": "README.md",
+    "prior_credit": "So Okada posed Conjecture 9.63 in the cited preprint. TrureTuring’s fixed Lean declaration OkadaPreMergedNonPalindromic.result proves the full conjecture for all widths at least three under the stated tuple hypotheses.",
+    "revision": "46c5ffcbeb44454bbbf31f2f0762865c19bb3430",
+    "sha256": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a"
+  },
+  "source_digest": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a",
+  "sources": {
+    "README.md": {
+      "sha256": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\nopen scoped BigOperators\n\n/-- The Gaussian binomial polynomial, given by the q-Pascal recurrence. -/\nnoncomputable def OkadaPreMergedTarget.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | a + 1, b + 1 =>\n      OkadaPreMergedTarget.gauss a (b + 1) + X ^ (a - b) * OkadaPreMergedTarget.gauss a b\n\n/-- The pre-merged determinant with unit weights, unit base shifts and zero degree shift. -/\nnoncomputable def OkadaPreMergedTarget.preMerged {μ : ℕ} (a b : Fin μ → ℕ) : ℤ[X] :=\n  (∏ i, OkadaPreMergedTarget.gauss (b i) (a i)) -\n    ∏ i, OkadaPreMergedTarget.gauss (b i) (a (Fin.rev i))\n\n/-- Palindromicity of the list of nonzero coefficients in increasing degree. -/\ndef OkadaPreMergedTarget.IsAlmostPalindromic (f : ℤ[X]) : Prop :=\n  ((f.support.sort (· ≤ ·)).map f.coeff).Palindrome\n\n/-- So Okada's Conjecture 9.63 in arXiv:2003.02112v2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (μ : ℕ) (a b : Fin μ → ℕ),\n    3 ≤ μ → StrictMono a → StrictMono b → (∀ i j, a i ≤ b j) →\n      ¬ OkadaPreMergedTarget.IsAlmostPalindromic (OkadaPreMergedTarget.preMerged a b)\n",
+    "state": "preparing",
+    "target_digest": "fb32e1530dd350e6ecb7116ecaf44d852a6a9b2c4608b4f49c002dd4ae6a71a8"
+  },
+  "target_id": "proposition"
+}
