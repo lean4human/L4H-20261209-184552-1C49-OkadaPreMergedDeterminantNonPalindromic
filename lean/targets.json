@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184552-1C49-OkadaPreMergedDeterminantNonPalindromic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every such $\\mu,a,b$, form the pre-merged determinant\n$$P(q)=\\prod_{i=1}^{\\mu}G_q(b_i,a_i)-\\prod_{i=1}^{\\mu}G_q(b_i,a_{\\mu+1-i}).$$\nThe weights and base shifts are all $1$, the base tuple is constantly $q$, and the degree shift is $0$.\n\nList the nonzero coefficients of $P(q)$ in order of increasing degree. Prove that the list differs from its reversal.",
+          "title": "Okada’s Conjecture 9.63 on almost palindromicity of pre-merged determinants",
+          "value": "The conjecture asks whether reversing the lower-index tuple forces a detectable asymmetry even after gaps in the coefficient sequence are discarded."
+        },
+        "zh": {
+          "statement": "对每组满足上述条件的 $\\mu,a,b$，取预合并行列式\n$$P(q)=\\prod_{i=1}^{\\mu}G_q(b_i,a_i)-\\prod_{i=1}^{\\mu}G_q(b_i,a_{\\mu+1-i}).$$\n各权重和基移参数均为 $1$，底元组各项均为 $q$，次数移位为 $0$。\n\n将 $P(q)$ 的非零系数按次数递增排列。证明所得序列与其逆序不同。",
+          "title": "Okada 猜想 9.63：宽度至少为三的预合并行列式的几乎回文性",
+          "value": "该猜想考察反转高斯二项式的下标元组后，删去所有零系数的序列是否仍必然呈现不对称。"
+        }
+      },
+      "source": {
+        "authors": [
+          "So Okada"
+        ],
+        "locator": "arXiv:2003.02112v2, §9.8.3, “On the almost palindromicity,” Conjecture 9.63, p. 96.",
+        "path": "README.md",
+        "prior_credit": "So Okada posed Conjecture 9.63 in the cited preprint. TrureTuring’s fixed Lean declaration OkadaPreMergedNonPalindromic.result proves the full conjecture for all widths at least three under the stated tuple hypotheses.",
+        "revision": "46c5ffcbeb44454bbbf31f2f0762865c19bb3430",
+        "sha256": "45d31154188892d3508637842f558c4bb202fc7fced06367041de0f3c6b0f15a"
+      },
+      "state": "preparing",
+      "target_digest": "fb32e1530dd350e6ecb7116ecaf44d852a6a9b2c4608b4f49c002dd4ae6a71a8"
+    }
+  }
 }
